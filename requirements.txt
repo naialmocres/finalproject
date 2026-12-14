@@ -2,3 +2,9 @@
 # Add any extra packages your project needs here, one per line, then rebuild
 # the dev container (or run: pip install -r requirements.txt).
 pytest
+streamlit>=1.50
+plotly>=5.24
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.12
