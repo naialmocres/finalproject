@@ -28,10 +28,30 @@ Sidebar dropdown filters: date range, year, quarter, channel, agent skill tier, 
 ## How the pipeline works
 
 ```
-data/raw/*.csv ─► extract ─► transform ─► validate ─► load ─► cache/calls_clean.csv ─► code/app.py
-                          (code/pipeline.py)                                              │
-                                                       code/metrics.py ◄──────────────────┤
-                                                       code/charts.py  ◄──────────────────┘
+code/app.py
+    │ load_data() [Streamlit cache]
+    ▼
+pipeline.get_data()
+    │
+    ├─ processed file missing or older than raw CSV:
+    │      data/raw/BPPR_CallCenter_Challenge_Data.csv
+    │          └─► extract ─► transform ─► validate ─► load
+    │                                                   │
+    │                                                   ▼
+    │                                        cache/calls_clean.csv
+    │
+    └─ processed file is current:
+           read cache/calls_clean.csv
+                    │
+                    ▼
+             filtered DataFrame
+                    │
+          ┌─────────┴─────────┐
+          ▼                   ▼
+    code/metrics.py     code/charts.py
+          └─────────┬─────────┘
+                    ▼
+             dashboard display
 ```
 
 | Stage | What it does |
